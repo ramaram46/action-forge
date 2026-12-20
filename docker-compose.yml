@@ -1,0 +1,14 @@
+services:
+  actionforge:
+    build: .
+    ports:
+      - "8790:8790"
+    environment:
+      - ACTIONFORGE_DB_PATH=/app/data/actionforge.db
+      - ACTIONFORGE_API_KEY=${ACTIONFORGE_API_KEY:-}
+    volumes:
+      - actionforge_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  actionforge_data:

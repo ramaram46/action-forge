@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem("actionforge-color-scheme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>ActionForge OS — Agent-Native App Action Compiler</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+  <div id="announcer" aria-live="polite" class="visually-hidden"></div>
+
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-wrap">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28">
+            <rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="2"></rect>
+            <path d="M9 21L16 9L23 21H18.5L16 16.5L13.5 21H9Z" fill="currentColor"></path>
+            <circle class="pulse-node" cx="24" cy="8" r="2.5" fill="var(--color-emerald)"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ActionForge <span class="brand-tag">OS</span></h1>
+          <p class="brand-sub">Compile workflows into tested, permission-scoped MCP actions</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="motion-toggle-btn" class="btn btn-ghost">
+          <span class="btn-icon" aria-hidden="true">⏸</span>
+          <span id="motion-toggle-label">Pause motion</span>
+        </button>
+        <button type="button" id="open-settings-btn" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">⚙</span>
+          <span>Models &amp; Theme</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="telemetry-strip" aria-label="System telemetry summary">
+      <div class="metric-pill">
+        <span class="metric-label">Compiled Actions</span>
+        <strong id="metric-compiled" class="metric-value">—</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Verified Pass Rate</span>
+        <strong id="metric-pass-rate" class="metric-value">—</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Quarantined Drift</span>
+        <strong id="metric-quarantined" class="metric-value">—</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Promptless Triggers</span>
+        <strong id="metric-triggers" class="metric-value">—</strong>
+      </div>
+      <div class="metric-pill">
+        <span class="metric-label">Active Router</span>
+        <strong id="metric-router" class="metric-value">3B + gpt-oss / Built-in</strong>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1" class="shell">
+    <nav class="tab-bar-wrap" aria-label="Workspace views">
+      <div id="main-tablist" class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="ActionForge Workspace Views">
+        <button type="button" role="tab" id="tab-architecture" aria-selected="true" focusgroupstart data-panel="panel-architecture">
+          <span class="tab-num" aria-hidden="true">01</span> Architecture Blueprint
+        </button>
+        <button type="button" role="tab" id="tab-studio" aria-selected="false" data-panel="panel-studio">
+          <span class="tab-num" aria-hidden="true">02</span> Record &amp; Compile Studio
+        </button>
+        <button type="button" role="tab" id="tab-runtime" aria-selected="false" data-panel="panel-runtime">
+          <span class="tab-num" aria-hidden="true">03</span> Runtime &amp; Drift Repair
+        </button>
+        <button type="button" role="tab" id="tab-triggers" aria-selected="false" data-panel="panel-triggers">
+          <span class="tab-num" aria-hidden="true">04</span> Promptless &amp; Sparring
+        </button>
+      </div>
+    </nav>
+
+    <!-- Panel 1: Architecture Blueprint -->
+    <section id="panel-architecture" role="tabpanel" aria-labelledby="tab-architecture" tabindex="0">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2 id="arch-heading" tabindex="-1">8-Layer Agent-Native App Compiler Architecture</h2>
+            <p class="muted">
+              Core thesis: never make the LLM click pixels blindly every run. Compile an authorized demonstration into a deterministic, verified MCP tool contract.
+            </p>
+          </div>
+          <div class="legend-row" aria-label="Architecture boundary legend">
+            <span class="badge badge-api"><span aria-hidden="true">◆</span> Official API First</span>
+            <span class="badge badge-safe"><span aria-hidden="true">✓</span> Independent Verifier</span>
+            <span class="badge badge-warn"><span aria-hidden="true">▲</span> Human Gate</span>
+          </div>
+        </div>
+
+        <div class="arch-workspace">
+          <div class="arch-stage">
+            <svg class="arch-connectors" viewBox="0 0 960 440" aria-hidden="true" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="var(--color-accent)" stop-opacity="0.2"></stop>
+                  <stop offset="50%" stop-color="var(--color-accent)" stop-opacity="0.9"></stop>
+                  <stop offset="100%" stop-color="var(--color-emerald)" stop-opacity="0.4"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Row 1 flow: 01 -> 02 -> 03 -> 04 -->
+              <path class="flow-wire" d="M 120 98 L 360 98 L 600 98 L 840 98"></path>
+              <path class="flow-packet" d="M 120 98 L 840 98"></path>
+              <!-- Drop from 04 Harness to 06 Runtime / 05 Policy -->
+              <path class="flow-wire" d="M 840 128 C 840 205, 360 185, 360 270"></path>
+              <path class="flow-packet delay-1" d="M 840 128 C 840 205, 360 185, 360 270"></path>
+              <!-- Row 2 flow: 05 -> 06 -> 07 -> 08 -->
+              <path class="flow-wire" d="M 120 305 L 360 305 L 600 305 L 840 305"></path>
+              <path class="flow-packet delay-2" d="M 120 305 L 840 305"></path>
+              <!-- Repair loop feedback from 07 Drift back to 03 Compiler -->
+              <path class="flow-wire repair-wire" d="M 600 270 C 600 205, 600 190, 600 128"></path>
+            </svg>
+
+            <ul id="arch-grid" class="arch-grid" role="list" aria-label="Architecture pipeline layers"></ul>
+          </div>
+
+          <aside class="inspector-card card" aria-live="polite">
+            <div class="inspector-head">
+              <span id="insp-step" class="step-chip">LAYER 01</span>
+              <h3 id="insp-title">Select any layer to inspect boundaries</h3>
+            </div>
+            <p id="insp-tagline" class="inspector-tagline"></p>
+            <p id="insp-summary" class="muted"></p>
+
+            <div class="inspector-lists">
+              <div>
+                <h4>Inputs</h4>
+                <ul id="insp-inputs" class="clean-list"></ul>
+              </div>
+              <div>
+                <h4>Outputs</h4>
+                <ul id="insp-outputs" class="clean-list"></ul>
+              </div>
+            </div>
+
+            <div class="guardrail-box">
+              <span class="guardrail-label"><span aria-hidden="true">🛡</span> Security &amp; Reliability Guardrail</span>
+              <p id="insp-guardrail"></p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="sub-architecture-strip">
+          <article class="card mini-pillar">
+            <h3><span aria-hidden="true">⚡</span> 2-Tier Free &amp; BYO Model Router</h3>
+            <p class="muted">Tier 1 (Local 3B via Ollama) handles fast triage &amp; trigger checks; Tier 2 (<code>gpt-oss-20b</code> or BYO OpenAI-compatible API) compiles contracts &amp; repairs drift. Offline fallback always active.</p>
+          </article>
+          <article class="card mini-pillar">
+            <h3><span aria-hidden="true">🧠</span> Human Power-Up (Sparring Gate)</h3>
+            <p class="muted">Prevents passive AI brain-rot: before approving live <code>submit</code> or <code>delete</code> actions, humans answer targeted blind-spot checks and inspect exact Record Diffs.</p>
+          </article>
+          <article class="card mini-pillar">
+            <h3><span aria-hidden="true">🔌</span> OpenClaw &amp; MCP Ready</h3>
+            <p class="muted">Every compiled workflow exports as a standard typed MCP Tool Schema with risk hints, idempotency rules, and least-privilege credentials outside LLM context.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 2: Studio (Record & Compile) -->
+    <section id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2 id="studio-heading" tabindex="-1">60-Second Workflow Recorder &amp; Action Compiler</h2>
+            <p class="muted">Demonstrate an authorized app workflow once, inspect official API vs DOM surfaces, compile a typed contract, and verify it in the Sandbox Test Harness.</p>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="load-demo-recording-btn" class="btn btn-secondary">Load 60s Claim Demo</button>
+            <button type="button" id="clear-recording-btn" class="btn btn-ghost">Reset Recorder</button>
+          </div>
+        </div>
+
+        <div class="studio-split">
+          <!-- Left: Target App Interactive Sandbox + Recorder -->
+          <section class="card studio-card" aria-label="Target app recorder">
+            <div class="card-head-row">
+              <div>
+                <h3>1. Authorized App Surface &amp; Recorder</h3>
+                <p class="muted small">Interact with fields below while Recording is ON, or load the preset demo.</p>
+              </div>
+              <button type="button" id="toggle-record-btn" class="btn btn-record" aria-pressed="false">
+                <span class="rec-dot" aria-hidden="true"></span>
+                <span id="record-btn-text">Record Workflow</span>
+              </button>
+            </div>
+
+            <form id="compile-meta-form" class="form-grid">
+              <div class="field">
+                <label for="wf-title">Workflow Name</label>
+                <input id="wf-title" type="text" required value="Create Claim Draft" placeholder="e.g., Create Claim Draft">
+              </div>
+              <div class="field">
+                <label for="wf-app">Target App</label>
+                <select id="wf-app">
+                  <option value="Claims Portal">Claims Portal</option>
+                  <option value="Expense Hub">Expense Hub</option>
+                  <option value="Support Queue">Support Queue</option>
+                </select>
+              </div>
+              <div class="field field-full">
+                <label for="wf-goal">Intent / Expected State Change</label>
+                <input id="wf-goal" type="text" required value="Upload claimant receipt and save a verified draft claim without live submission">
+              </div>
+              <div class="field">
+                <label for="wf-risk">Risk Tier</label>
+                <select id="wf-risk">
+                  <option value="read">read (Read-only)</option>
+                  <option value="draft" selected>draft (Isolated Draft)</option>
+                  <option value="edit">edit (Update Record)</option>
+                  <option value="submit">submit (Human Approval Gate)</option>
+                  <option value="delete">delete (Human Approval Gate)</option>
+                </select>
+              </div>
+              <div class="field checkbox-field">
+                <label for="wf-official-api">
+                  <input id="wf-official-api" type="checkbox">
+                  Official OpenAPI / REST surface available
+                </label>
+              </div>
+            </form>
+
+            <div class="sandbox-app-box">
+              <div class="sandbox-app-chrome">
+                <span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="chrome-url" id="sandbox-app-url">https://portal.internal/claims/new</span>
+                <span id="recording-indicator" class="rec-status-pill" hidden>● Capturing DOM + State</span>
+              </div>
+
+              <div class="sandbox-app-body">
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="sim-claimant">Claimant ID (<code>#claimant-id</code>)</label>
+                    <input id="sim-claimant" type="text" data-selector="#claimant-id" data-label="Claimant ID" value="USR-508">
+                  </div>
+                  <div class="field">
+                    <label for="sim-amount">Amount USD (<code>#claim-amount</code>)</label>
+                    <input id="sim-amount" type="number" step="0.01" data-selector="#claim-amount" data-label="Amount" value="249.75">
+                  </div>
+                  <div class="field">
+                    <label for="sim-attachment">Document File (<code>#claim-file-upload</code>)</label>
+                    <input id="sim-attachment" type="text" data-selector="#claim-file-upload" data-label="Attachments" value="medical_bill_508.pdf">
+                  </div>
+                  <div class="field">
+                    <label for="sim-secret">Optional Portal Token (Masked in Vault)</label>
+                    <input id="sim-secret" type="password" data-selector="#portal-token" data-label="Portal Token" data-sensitive="true" autocomplete="off" placeholder="Never sent to LLM">
+                  </div>
+                </div>
+                <div class="sandbox-action-row">
+                  <button type="button" id="sim-save-btn" class="btn btn-secondary" data-selector="button[data-action='save-draft']" data-label="Save Draft Button">
+                    Simulate "Save Draft" Click
+                  </button>
+                  <button type="button" id="compile-btn" class="btn btn-primary">
+                    Compile Action Contract →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="steps-trace-box">
+              <div class="trace-head">
+                <h4>Captured Interaction Trace (<span id="captured-count">0</span> steps)</h4>
+                <span class="muted small">Sensitive fields auto-mapped to vault references</span>
+              </div>
+              <ol id="captured-steps-list" class="captured-list"></ol>
+            </div>
+          </section>
+
+          <!-- Right: Compiled Action Contract + Sandbox Test Harness -->
+          <section class="card studio-card" aria-label="Compiled action contract and test harness">
+            <div class="card-head-row">
+              <div>
+                <h3>2. Compiled Action Contract &amp; Test Harness</h3>
+                <p class="muted small">Typed schema + independent verification checks (never raw blind clicking)</p>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="run-sandbox-test-btn" class="btn btn-emerald" disabled>
+                  ▶ Run Sandbox Test
+                </button>
+                <button type="button" id="view-mcp-btn" class="btn btn-ghost" disabled>
+                  MCP JSON
+                </button>
+              </div>
+            </div>
+
+            <div id="compiled-empty" class="empty-state">
+              <p>Record steps on the left (or click <strong>Load 60s Claim Demo</strong>) and click <strong>Compile Action Contract</strong> to inspect the generated schema, preconditions, and verification proof.</p>
+            </div>
+
+            <div id="compiled-details" hidden>
+              <div class="contract-summary-bar">
+                <div>
+                  <code id="cc-tool-name" class="tool-code">create_claim_draft</code>
+                  <span id="cc-status-badge" class="badge">compiled</span>
+                  <span id="cc-risk-badge" class="badge">draft</span>
+                </div>
+                <span id="cc-engine" class="muted small"></span>
+              </div>
+
+              <div class="contract-grid">
+                <div class="mini-box">
+                  <h4>Typed Parameters</h4>
+                  <ul id="cc-params" class="clean-list mono-list"></ul>
+                </div>
+                <div class="mini-box">
+                  <h4>Preconditions &amp; Idempotency</h4>
+                  <ul id="cc-preconditions" class="clean-list"></ul>
+                  <p id="cc-idempotency" class="muted small"></p>
+                </div>
+              </div>
+
+              <div id="cc-ambiguities-box" class="warning-callout" hidden>
+                <h4><span aria-hidden="true">⚠</span> Clarifications / Guardrails Flagged by Compiler</h4>
+                <ul id="cc-ambiguities" class="clean-list"></ul>
+              </div>
+
+              <div class="harness-output-box">
+                <div class="trace-head">
+                  <h4>Sandbox Test Replay &amp; Independent State Diff</h4>
+                  <span id="harness-conf-id" class="badge badge-safe" hidden></span>
+                </div>
+                <ol id="harness-trace-list" class="trace-timeline"></ol>
+                <pre id="harness-diff-pre" class="code-box" role="region" aria-label="Independent record diff output" tabindex="0" hidden><code></code></pre>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Runtime, Drift Monitor & Audit Table -->
+    <section id="panel-runtime" role="tabpanel" aria-labelledby="tab-runtime" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2 id="runtime-heading" tabindex="-1">Bounded Runtime, Drift Quarantine &amp; Audit Trail</h2>
+            <p class="muted">Test how ActionForge reacts when a target portal updates its UI: instead of mis-clicking, it quarantines the action, drafts a verified repair patch, and preserves a full audit trail.</p>
+          </div>
+          <button type="button" id="refresh-runtime-btn" class="btn btn-ghost">↻ Refresh State</button>
+        </div>
+
+        <div id="contracts-deck" class="contracts-deck" aria-label="Registered action contracts"></div>
+
+        <section class="card table-card">
+          <div class="card-head-row">
+            <h3 id="audit-table-caption">Execution &amp; Verification Audit Log</h3>
+            <span class="muted small">Verified via record diff &amp; confirmation ID</span>
+          </div>
+
+          <div tabindex="0" role="region" aria-labelledby="audit-table-caption" class="table-wrapper">
+            <table id="audit-table">
+              <caption class="visually-hidden">Recent sandbox tests, drift quarantines, and human-approved executions</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Action Tool</th>
+                  <th scope="col">Mode</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Confirmation</th>
+                  <th scope="col">Human Reasoning / Note</th>
+                  <th scope="col">Time</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Panel 4: Promptless Triggers & Human Power-Up Sparring -->
+    <section id="panel-triggers" role="tabpanel" aria-labelledby="tab-triggers" hidden="until-found">
+      <div class="panel-inner">
+        <div class="section-head">
+          <div>
+            <h2 id="triggers-heading" tabindex="-1">Promptless Triggers &amp; Human Power-Up Sparring</h2>
+            <p class="muted">Low-risk reads and drafts run automatically on schedules/webhooks with zero prompting. High-risk actions pause to challenge your reasoning before mutating live state.</p>
+          </div>
+        </div>
+
+        <div class="studio-split">
+          <section class="card" aria-label="Promptless autonomous triggers">
+            <h3>Zero-Prompt Trigger Rules</h3>
+            <p class="muted small">Cron schedules, webhooks, and file watchers invoke compiled contracts without a user typing prompts.</p>
+
+            <form id="trigger-form" class="form-grid trigger-form">
+              <div class="field">
+                <label for="trg-name">Trigger Name</label>
+                <input id="trg-name" type="text" required placeholder="e.g., Nightly Claim Sync">
+              </div>
+              <div class="field">
+                <label for="trg-type">Trigger Event</label>
+                <select id="trg-type">
+                  <option value="schedule">Schedule (Cron)</option>
+                  <option value="webhook">Webhook Event</option>
+                  <option value="file_watch">File Watcher</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="trg-source">Cron / Source Path</label>
+                <input id="trg-source" type="text" required value="*/30 * * * *" placeholder="0 9 * * * or /inbox/*.pdf">
+              </div>
+              <div class="field">
+                <label for="trg-contract">Bound Action Contract</label>
+                <select id="trg-contract"></select>
+              </div>
+              <div class="field">
+                <label for="trg-mode">Autonomy Guardrail</label>
+                <select id="trg-mode">
+                  <option value="read_only">read_only (Auto Run)</option>
+                  <option value="draft_only" selected>draft_only (Safe Sandbox Draft)</option>
+                  <option value="approval_required">approval_required (Human Gate)</option>
+                </select>
+              </div>
+              <div class="field btn-align-end">
+                <button type="submit" class="btn btn-primary">Add Promptless Trigger</button>
+              </div>
+            </form>
+
+            <ul id="triggers-list" class="trigger-list"></ul>
+          </section>
+
+          <section class="card" aria-label="Human power-up sparring queue">
+            <h3>Human Power-Up: Sparring &amp; Approval Queue</h3>
+            <p class="muted small">AI should sharpen human judgment, not replace it. High-risk actions surface blind-spot questions before execution.</p>
+
+            <div id="pending-approvals-box" class="pending-box"></div>
+
+            <div class="sparring-practice card-inset">
+              <h4>Test Your Judgment on Any Compiled Action</h4>
+              <div class="field">
+                <label for="spar-contract-select">Choose Contract to Review</label>
+                <select id="spar-contract-select"></select>
+              </div>
+              <ul id="spar-questions-list" class="sparring-q-list"></ul>
+              <form id="sparring-form" class="sparring-form">
+                <div class="field">
+                  <label for="spar-reasoning">Your Verification Reasoning (What proof/edge case did you check?)</label>
+                  <textarea id="spar-reasoning" rows="3" required placeholder="e.g., Confirmed ticket ID is unique in Support Queue and verified no duplicate alert exists in the last 30 mins."></textarea>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-emerald">Evaluate &amp; Approve Live Run</button>
+                  <button type="button" id="spar-withhold-btn" class="btn btn-ghost">Withhold (Log Reasoning Only)</button>
+                </div>
+              </form>
+              <div id="spar-feedback" class="guardrail-box" hidden>
+                <span id="spar-strength-badge" class="badge">Strength</span>
+                <p id="spar-feedback-text"></p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>ActionForge OS — Open-Source Agent-Native App Compiler. Supports local Ollama (3B / <code>gpt-oss-20b</code>), BYO OpenAI-compatible APIs, and deterministic offline verification.</p>
+  </footer>
+
+  <div id="toast-banner" class="toast-banner" hidden></div>
+
+  <!-- Settings, Model Router & 3-State Theme Dialog -->
+  <dialog id="settings-dialog" closedby="any" aria-labelledby="settings-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="settings-title">2-Tier Model Router &amp; Appearance</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-ghost" aria-label="Close settings">✕ Close</button>
+        </form>
+      </div>
+
+      <section class="dialog-section" aria-labelledby="theme-heading">
+        <h2 id="theme-heading">Appearance Theme</h2>
+        <div class="theme-tri-group" role="radiogroup" aria-labelledby="theme-heading">
+          <label class="theme-radio">
+            <input type="radio" name="theme-choice" value="light dark">
+            <span id="theme-system-label">System (Auto)</span>
+          </label>
+          <label class="theme-radio">
+            <input type="radio" name="theme-choice" value="light">
+            <span>Light</span>
+          </label>
+          <label class="theme-radio">
+            <input type="radio" name="theme-choice" value="dark">
+            <span>Dark</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="dialog-section" aria-labelledby="models-heading">
+        <div class="card-head-row">
+          <h2 id="models-heading">Free Local Models &amp; BYO API Vault</h2>
+          <span class="badge badge-safe"><span aria-hidden="true">🔒</span> Keys never enter prompts</span>
+        </div>
+        <div id="models-list" class="models-list"></div>
+
+        <form id="byo-model-form" class="card-inset byo-form">
+          <h3>Configure / Plug Custom Model or API Key</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="mdl-name">Display Name</label>
+              <input id="mdl-name" type="text" required value="BYO OpenAI-Compatible Endpoint">
+            </div>
+            <div class="field">
+              <label for="mdl-tier">Cognitive Tier</label>
+              <select id="mdl-tier">
+                <option value="fast_local">Tier 1 — Fast Local (3B)</option>
+                <option value="deep_reasoning">Tier 2 — Deep Local (gpt-oss-20b)</option>
+                <option value="byo_api" selected>Tier 2 — BYO API Key</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="mdl-base">Base URL (Ollama / Groq / OpenRouter)</label>
+              <input id="mdl-base" type="url" required value="https://api.groq.com/openai/v1">
+            </div>
+            <div class="field">
+              <label for="mdl-model">Model ID</label>
+              <input id="mdl-model" type="text" required value="llama-3.3-70b-versatile">
+            </div>
+            <div class="field field-full">
+              <label for="mdl-key">API Key (Optional for local Ollama; stored in server vault only)</label>
+              <input id="mdl-key" type="password" autocomplete="off" placeholder="sk-... or leave blank for local Ollama">
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Save Endpoint to Router</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- MCP Tool Export Dialog -->
+  <dialog id="mcp-dialog" closedby="any" aria-labelledby="mcp-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="mcp-title">Exported MCP Tool Manifest</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="btn btn-ghost" aria-label="Close MCP export">✕ Close</button>
+        </form>
+      </div>
+      <p class="muted">Compatible with OpenClaw, Claude Code, Antigravity, or local 3B tool-calling loops.</p>
+      <pre id="mcp-json-pre" class="code-box" role="region" aria-label="MCP tool JSON schema" tabindex="0"><code></code></pre>
+      <div class="btn-row dialog-footer">
+        <button type="button" id="copy-mcp-btn" class="btn btn-primary">Copy MCP JSON</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- High-Risk Approval Gate Dialog -->
+  <dialog id="approval-dialog" closedby="any" aria-labelledby="approval-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <h1 id="approval-title">Human Review Required Before Live Side Effect</h1>
+        <form method="dialog">
+          <button type="submit" value="cancel" class="btn btn-ghost" aria-label="Cancel approval">✕ Cancel</button>
+        </form>
+      </div>
+      <p id="approval-summary" class="muted"></p>
+      <pre id="approval-diff-pre" class="code-box" role="region" aria-label="Proposed record changes" tabindex="0"><code></code></pre>
+      <ul id="approval-questions" class="sparring-q-list"></ul>
+      <form id="approval-modal-form" class="sparring-form">
+        <div class="field">
+          <label for="approval-reasoning-input">Your Verification Reasoning (Required)</label>
+          <textarea id="approval-reasoning-input" rows="3" required autofocus placeholder="Explain what state and preconditions you verified before approving..."></textarea>
+        </div>
+        <div class="btn-row dialog-footer">
+          <button type="button" id="approval-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-emerald">Confirm &amp; Execute Live</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
